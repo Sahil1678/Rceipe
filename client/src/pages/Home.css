@@ -1,0 +1,241 @@
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 1.5s ease-in-out, transform 2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.slide-text {
+  color: white;
+  font-size: 4rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 0 20px;
+  z-index: 3;
+  text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+}
+
+/* Feature Section */
+.feature-section {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: var(--white);
+  padding: 100px 8%;
+  gap: 60px;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.feature-section.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feature-text {
+  flex: 1 1 400px;
+}
+
+.feature-subtitle {
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  color: var(--primary-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.feature-title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 25px;
+  color: var(--dark-color);
+}
+
+.feature-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: var(--text-light);
+}
+
+.feature-link {
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(251, 133, 0, 0.3);
+}
+
+.feature-link:hover {
+  background-color: var(--secondary-color);
+  transform: translateX(5px);
+  color: white;
+}
+
+.feature-images {
+  flex: 1 1 500px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 180px;
+  gap: 15px;
+}
+
+.feature-image {
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  transition: var(--transition);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.feature-image:hover {
+  transform: scale(1.03);
+}
+
+.feature-image.tall {
+  grid-row: span 2;
+}
+
+/* Meal Picks Section */
+.meal-section {
+  padding: 100px 8%;
+  background-color: var(--light-gray);
+}
+
+.meal-section h2 {
+  text-align: left;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.meal-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background-color: var(--primary-color);
+  border-radius: 2px;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.meal-card {
+  background-color: var(--white);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: var(--transition);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.meal-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.meal-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.meal-content {
+  padding: 25px;
+}
+
+.meal-tag {
+  display: inline-block;
+  background-color: var(--light-teal-color);
+  color: var(--dark-color);
+  font-size: 0.8rem;
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.meal-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--dark-color);
+  line-height: 1.4;
+}
+
+.meal-meta {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.meal-rating {
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .slide-text {
+    font-size: 2.5rem;
+  }
+  .feature-title {
+    font-size: 2.2rem;
+  }
+  .feature-section {
+    padding: 60px 5%;
+  }
+  .meal-section {
+    padding: 60px 5%;
+  }
+}

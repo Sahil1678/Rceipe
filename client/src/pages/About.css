@@ -1,0 +1,125 @@
+.about-container {
+  padding: 120px 8%;
+  max-width: 1400px;
+  margin: auto;
+  background-color: var(--white);
+}
+
+.about-hero {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.about-hero h1 {
+  font-size: 3.5rem;
+  color: var(--dark-color);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.about-hero p {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.about-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+}
+
+.about-card {
+  background: var(--light-gray);
+  border-radius: 30px;
+  padding: 40px;
+  transition: var(--transition);
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.about-card:hover {
+  transform: translateY(-10px);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.about-card h2 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-card p,
+.about-card ul {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+.about-card ul {
+  padding-left: 20px;
+  list-style: none;
+}
+
+.about-card ul li {
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.about-card ul li::before {
+  content: '✓';
+  position: absolute;
+  left: -25px;
+  color: var(--teal-color);
+  font-weight: bold;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+  background: var(--dark-color);
+  color: white;
+}
+
+.full-width h2 {
+  color: var(--secondary-color);
+}
+
+.full-width p {
+  color: rgba(255,255,255,0.8);
+  font-size: 1.2rem;
+}
+
+.cta-link {
+  display: inline-block;
+  margin-top: 15px;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.cta-link:hover {
+  background-color: var(--secondary-color);
+  color: white;
+  transform: scale(1.05);
+}
+
+.start-card {
+  text-align: center;
+  background-color: var(--light-teal-color);
+}
+
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 2.5rem;
+  }
+  .about-container {
+    padding: 100px 5%;
+  }
+}
